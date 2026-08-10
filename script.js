@@ -2,7 +2,7 @@
   const header = document.querySelector('.site-header');
   const menuButton = document.querySelector('.menu-button');
   const mobileMenu = document.querySelector('.mobile-menu');
-  const form = document.querySelector('[data-demo-form]');
+  const googleFormFrame = document.querySelector('[data-google-form-frame]');
   const stickyCta = document.querySelector('.sticky-cta');
 
   const updateHeader = () => {
@@ -45,13 +45,15 @@
     });
   });
 
-  if (form) {
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const button = form.querySelector('.form-submit span');
-      const original = button.textContent;
-      button.textContent = '送信先設定後に利用できます';
-      setTimeout(() => { button.textContent = original; }, 2500);
+  if (googleFormFrame) {
+    let googleFormLoaded = false;
+    googleFormFrame.addEventListener('load', () => {
+      if (!googleFormLoaded) {
+        googleFormLoaded = true;
+        return;
+      }
+      window.location.href = './Thanks.html';
     });
+    googleFormFrame.src = googleFormFrame.dataset.src;
   }
 })();
