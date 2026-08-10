@@ -2,7 +2,8 @@
   const header = document.querySelector('.site-header');
   const menuButton = document.querySelector('.menu-button');
   const mobileMenu = document.querySelector('.mobile-menu');
-  const googleFormFrame = document.querySelector('[data-google-form-frame]');
+  const form = document.querySelector('[data-google-form]');
+  const googleFormTarget = document.querySelector('iframe[name="google-form-target"]');
   const stickyCta = document.querySelector('.sticky-cta');
 
   const updateHeader = () => {
@@ -45,15 +46,19 @@
     });
   });
 
-  if (googleFormFrame) {
-    let googleFormLoaded = false;
-    googleFormFrame.addEventListener('load', () => {
-      if (!googleFormLoaded) {
-        googleFormLoaded = true;
-        return;
-      }
-      window.location.href = './Thanks.html';
+  if (form && googleFormTarget) {
+    let submitted = false;
+
+    googleFormTarget.addEventListener('load', () => {
+      if (submitted) window.location.href = './Thanks.html';
     });
-    googleFormFrame.src = googleFormFrame.dataset.src;
+
+    form.addEventListener('submit', () => {
+      const areaField = form.querySelector('[data-area-field]');
+      if (areaField && !areaField.value.trim()) areaField.value = '未入力';
+      submitted = true;
+      const button = form.querySelector('.form-submit span');
+      if (button) button.textContent = '送信中...';
+    });
   }
 })();
